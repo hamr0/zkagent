@@ -28,7 +28,7 @@
 - **The idea:** your passport or ID card already carries a government-signed chip. zkagent reuses it. No new issuer, no sign-up, no account.
 - **What you get:** a site asks one question and gets yes or no. Your document never leaves the phone, and nothing from it is stored.
 
-Three parts, all open source: the Android scanner app, the [`chiproof`](https://www.npmjs.com/package/chiproof) verifier library on npm, and a local demo site. It is minimal disclosure, not zero-knowledge cryptography. The latest release is v0.10.0.
+Three parts, all open source: the Android scanner app, the [`chiproof`](https://www.npmjs.com/package/chiproof) verifier library on npm, and a local demo site. It is minimal disclosure, not zero-knowledge cryptography. The latest release is v0.10.1.
 
 ## How it works
 

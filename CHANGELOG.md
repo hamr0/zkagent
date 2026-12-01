@@ -3,6 +3,28 @@
 All notable changes to zkagent are documented here.
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · versioning: [SemVer](https://semver.org/).
 
+## [0.10.1] — 2026-12-01
+
+Lockstep release (D72): `packages/chiproof`, `apps/demo` and `apps/scanner` move 0.10.0 →
+0.10.1 together (`package.json` + lockfile for chiproof and the demo; scanner versionCode
+10 → 11 / versionName "0.10.1"). Patch release: docs only, no behaviour change in chiproof,
+the scanner or the demo. chiproof is republished so the npm README matches.
+
+### Changed
+
+- **README reshaped for readers, not contributors.** Sections are now Why, How it works,
+  Features, one tier table, Get started, Limits and Related (the owner's IETF draft,
+  justabit/CAMARA and 8een); internals moved out into the guides.
+- The customer guide §8 names the BSI masterlist and the origin-match rule.
+- The chiproof README notes that `verify()` never throws and that `issueChallenge` throws on a
+  malformed request.
+- The install guide pins the v0.10.0 APK sha256 and its header is current for v0.10.0.
+
+### Security
+
+- `ws` bumped to 8.21+ in `spikes/m1-zk/run` via overrides (Dependabot high + medium). Spike
+  only, not shipped: it is not part of chiproof, the scanner or the demo.
+
 ## [0.10.0] — 2026-11-02
 
 > **UPGRADE NOTE (breaking for sites, chiproof).** From 0.10.0, `issueChallenge({tier:'C', ...})`
