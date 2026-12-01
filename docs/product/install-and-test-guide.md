@@ -10,8 +10,8 @@ sources: [README.md, apps/scanner/README.md, apps/demo/README.md, apps/scanner/a
 For someone who clones this repo cold and wants to build the Android scanner, install it on a phone,
 run the local test website, run every automated test, walk the manual phone checks, and reuse the
 parts. Every command below was read from the repo's own scripts, build files and CI config.
-Written 2026-10-28 for v0.9.0 and updated 2026-11-02 for the released v0.10.0. No screen string the
-guide quotes changed between 0.9.1 and 0.10.0 (checked against strings.xml and the Kotlin sources), so
+Written 2026-10-28 for v0.9.0 and updated 2026-12-01 for the released v0.10.1. No screen string the
+guide quotes changed between 0.10.0 and 0.10.1 (docs-only release, scanner code untouched), nor between 0.9.1 and 0.10.0, so
 where a string differs between 0.9.0 and later, the 0.9.1-and-later wording is given and flagged.
 
 Nothing here needs a Mac, a paid Apple account or Google Play: the project is Android-first and
@@ -112,20 +112,20 @@ Real passport material must never enter git. `fixtures/real/`, `*.mrz`, `*.dg1`,
 Use this to try the shipped app. It does **not** work against the local demo (section 8); it carries
 the tier-C-off Settings check (section 9, scenario P1) and any real HTTPS site you pin yourself.
 
-1. Download `app-regular-release.apk` from the GitHub Releases page of the repo (`v0.10.0`):
-   https://github.com/hamr0/zkagent/releases/tag/v0.10.0
-2. Verify it before installing. The signer certificate below is from the release notes and `CHANGELOG.md`; the v0.10.0 APK hash is below:
+1. Download `app-regular-release.apk` from the GitHub Releases page of the repo (`v0.10.1`):
+   https://github.com/hamr0/zkagent/releases/tag/v0.10.1
+2. Verify it before installing. The signer certificate below is from the release notes and `CHANGELOG.md`; the v0.10.1 APK hash is below:
 
 ```
 sha256sum app-regular-release.apk
-# expect 7f2f007441b9efca3b088859f08922dab01e540f7c53757b2f8840cc06dae365 (v0.10.0, 20970117 bytes; the v0.9.1 APK was 46bef7ff4d154d4e17c4bb60ed1e54dcac855dbace3dfab9e29e5ff2e6a6ee1d)
+# expect 4361acbc835c48beb2e580364568e3a821bc0d711879414b3cec85426c586ae3 (v0.10.1, 20970117 bytes; the v0.10.0 APK was 7f2f007441b9efca3b088859f08922dab01e540f7c53757b2f8840cc06dae365)
 
 "$ANDROID_HOME"/build-tools/36.1.0/apksigner verify --print-certs app-regular-release.apk
 # expect "Signer #1 certificate SHA-256 digest:" 1f6bceae0ffe9c2b326f2aab2202f0bdf3df7e5bdd8fac50aba2e1d318407264
 # (signer CN=zkagent showcase). Use whichever build-tools directory you have.
 
 "$ANDROID_HOME"/build-tools/36.1.0/aapt2 dump badging app-regular-release.apk | head -1
-# expect package: name='com.zkagent.scanner' versionCode='10' versionName='0.10.0'
+# expect package: name='com.zkagent.scanner' versionCode='11' versionName='0.10.1'
 ```
 
 3. Sideload:
@@ -233,7 +233,7 @@ adb install <the apk>
 
 This wipes the app's data (holder setting back to OFF, age locks cleared, Log empty), which is also
 the clean start the phone tests want. The version/commit footer at the bottom of the scan screen
-shows which build is running (for example `0.10.0 9f20cf8`; a `-dirty` suffix means built from a
+shows which build is running (for example `0.10.1 2de2acd`; a `-dirty` suffix means built from a
 tree with local changes).
 
 ## 5. Run the local test site (apps/demo)
@@ -560,7 +560,7 @@ Run order that minimises reinstalls: P1 on the released APK, then install debug,
 source ~/zkagent-phone.sh
 adb uninstall $PKG
 adb install /path/to/app-regular-release.apk ; echo "install exit=$?"
-adb shell dumpsys package $PKG | grep -E "versionName|versionCode=|DEBUGGABLE"    # 0.10.0, 10, no DEBUGGABLE
+adb shell dumpsys package $PKG | grep -E "versionName|versionCode=|DEBUGGABLE"    # 0.10.1, 11, no DEBUGGABLE
 cap_start A
 adb shell am force-stop $PKG
 ```
@@ -577,7 +577,7 @@ Owner actions
 7. Tap the left arrow twice.
 
 Expected
-- Footer: `0.10.0` and a commit stamp (`9f20cf8` for the release; no `-dirty`).
+- Footer: `0.10.1` and a commit stamp (`2de2acd` for the release; no `-dirty`).
 - Top bar: no tab strip; title "Settings" centred; no right arrow on the Settings page.
 - The text reads exactly: "Additional verifications are not available in this version of the app."
 - No switch labelled "Allow additional verifications" anywhere.
@@ -585,7 +585,7 @@ Expected
 - Step 7 returns to the Scan page.
 - `$W/logcat-A.txt` has no `AndroidRuntime` lines.
 
-Pass: the exact sentence is read, no switch visible, version reads 0.10.0, no crash.
+Pass: the exact sentence is read, no switch visible, version reads 0.10.1, no crash.
 
 (An optional TalkBack pass over the three pages is in the project history; it was not run for 0.9.0 or 0.9.1
 and stays disclosed as not checked.)
