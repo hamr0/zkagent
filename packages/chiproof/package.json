@@ -1,7 +1,7 @@
 {
   "name": "chiproof",
   "version": "0.10.2",
-  "description": "Verifier SDK for attested, windowed disclosure from ICAO 9303 chip documents. Part of the zkagent project. Exercised end to end against the project's reference scanner and demo on real hardware (a Pixel 6a, a US passport and an NL ID card); no external adopter, not independently audited. With no evidence plug configured it is captcha-grade, not identity-grade. It also verifies tier-C yes/no answers (name match, expiry, date-of-birth age, nationality, document number) for sites the scanner operator has pinned. The project was closed (D108) and revived for tier C (D109).",
+  "description": "Verify a yes/no answer (such as \"over 18?\") proven from the NFC chip in a passport or ID card, without receiving the document. The verifier library for the zkagent scanner app.",
   "type": "module",
   "main": "src/index.js",
   "types": "./types/index.d.ts",
