@@ -26,6 +26,8 @@ const verdict = await verifier.verify({
 });
 ```
 
+`verify()` never throws: a bad or unverifiable presentation comes back as a verdict (`ok: false` means no answer and `allowed: null`; `valid: false` means `allowed: false`). `issueChallenge` throws on a malformed request, for example tier C without an issuer.
+
 ## Tier C: asking specific questions
 
 Tier C asks a pinned site's chosen questions about the document (expiry bucket, date-of-birth range, nationality, name, document number) and gets back one yes/no per question. It is off unless you turn it on in two places, and the challenge must be signed by an issuer you trust:

@@ -545,12 +545,12 @@ What's actually checked, and what isn't yet:
 
 | Item | Detail |
 |---|---|
-| Request objects | Signed (ES256) by the site's own verifier before the phone will trust anything inside them; the app verifies this signature and refuses outright on any failure, never warns-and-continues |
+| Request objects | Signed (ES256) by the site's own verifier, with all of the request's origins matching, before the phone will trust anything inside them; the app verifies this signature and refuses outright on any failure, never warns-and-continues |
 | Which sites are trusted | The trust anchor is the requesting site's own web address itself (fetched from a well-known path over HTTPS in a real deployment); the current local demo/spike, running over plain HTTP, uses one built-in development-only key instead |
 | Client identity today | Only the attester-key binding (tier B) proves "this same phone came back" — there is no check of the app's own package name or signing certificate on the wire yet |
 | Client identity, planned | Pinning the scanner app's package name and signing certificate as the one accepted client identity needs a device-attestation token (Play Integrity / Key Attestation) — the OpenID4VP wire itself carries no such field. Moved out of the current demo to a future attestation-plug item (D78) — flagged as a disclosed limit, not silently added |
 | Play Store complication | If/when this app is distributed through the Play Store, Google re-signs it, so the Play-distributed build's certificate is different from a locally-built one — any future pinning has to account for both |
-| Masterlist | The full government certificate list is bundled in the app and its own signature chain is checked before it is trusted; a corrupt or unparseable list means the app refuses to give any answer at all (not a "no"); a well-formed list that's simply missing one issuer's certificate is a real "no," not an error |
+| Masterlist | The full government certificate list (the German BSI CSCA masterlist) is bundled in the app and its own signature chain is checked before it is trusted; a corrupt or unparseable list means the app refuses to give any answer at all (not a "no"); a well-formed list that's simply missing one issuer's certificate is a real "no," not an error |
 
 ## 9. What we chose and why
 
