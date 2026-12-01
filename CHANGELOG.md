@@ -3,6 +3,20 @@
 All notable changes to zkagent are documented here.
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · versioning: [SemVer](https://semver.org/).
 
+## [0.10.2] — 2026-12-01
+
+Lockstep release (D72): `packages/chiproof`, `apps/demo` and `apps/scanner` move 0.10.1 →
+0.10.2 together (`package.json` + lockfile for chiproof and the demo; scanner versionCode
+11 → 12 / versionName "0.10.2"). Patch release: docs only, no behaviour change in chiproof,
+the scanner or the demo. chiproof is republished so the npm README matches.
+
+### Changed
+
+- **The chiproof npm README was rewritten for site developers.** It now opens with what the
+  library does, install, quickstart and tiers; the decision labels and project history were
+  removed. Every technical rule (tier C caps, issuer requirement, name handling, evidence
+  plugs) is kept.
+
 ## [0.10.1] — 2026-12-01
 
 Lockstep release (D72): `packages/chiproof`, `apps/demo` and `apps/scanner` move 0.10.0 →
